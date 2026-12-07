@@ -144,7 +144,29 @@ dialog#model::backdrop{background:rgba(10,14,20,.55)}
 @media (max-width:980px){.sok-sonuc{position:static!important;order:-1}}
 @media (max-width:640px){.sok-tab th:nth-child(5),.sok-tab td:nth-child(5){display:none}.sok-tab{font-size:.8rem}}
 /* Yazdırma: sayfa kenar boşluğu 0 olunca Chrome adres/tarih üst-alt bilgisini basmaz; boşluk her sayfada tekrarlanan iç dolguyla verilir */
-@media print{@page{size:A4;margin:0}html,body{margin:0!important}.sar{padding:12mm 10mm!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
+@media print{@page{size:A4 landscape;margin:0}
+html,body{margin:0!important;background:#fff!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sar{max-width:none!important;padding:9mm 10mm!important;gap:12px!important;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#model-ac,#sok-hazir,#hazir,.btnlar,label:has(#donem-sec),section[aria-labelledby="sen-baslik"],dialog{display:none!important}
+.sonuc,.sok-sonuc{position:static!important}
+.kart{box-shadow:none!important;padding:12px!important}
+.tablo-sar,.kaydir{overflow:visible!important}
+table.gecmis{font-size:.68rem;width:100%}
+.gecmis td.ad{min-width:0!important}
+.gecmis td.h,.gecmis th.d,.gecmis td,.gecmis th{padding:2px 3px!important}
+.gecmis td.h span{min-width:0!important;padding:1px 3px!important}
+.tile,.skart,.ozet,.satir,tr,#grafik,.bloklar-mini,.sinyal-bas,.sok-sonuc>*{break-inside:avoid}
+h2,h3,.ust{break-after:avoid}
+#sinyal-kart,#sok-kart{break-before:page}
+.ozet{grid-template-columns:1.4fr repeat(3,1fr) 1.6fr!important}.ozet .tile.buyuk,.ozet .tile.uyari{grid-column:auto!important}
+.senaryo{grid-template-columns:minmax(0,1fr) 260px!important}.sok-sonuc{order:0!important}
+.sinyal-izgara{grid-template-columns:repeat(5,minmax(0,1fr))!important}.sinyal-bas{flex-direction:row!important}
+.kart:has(#grafik){break-inside:avoid}
+.sok-tab{font-size:.68rem!important;margin-top:6px!important}.sok-tab th,.sok-tab td{padding:2px 4px!important}#sok-girdiler .satir{padding:2px 0!important}
+#sok-kart .alt{font-size:.75rem}
+footer{break-before:avoid}
+}
 </style>
 </head>
 <body>
